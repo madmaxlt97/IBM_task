@@ -1,0 +1,162 @@
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+  color: #1f2933;
+}
+.weather-app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+.weather-app__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.city-select {
+  position: relative;
+  width: 260px;
+
+  &__input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+
+    &:focus {
+      outline: none;
+      border-color: #4a90e2;
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    max-height: 200px;
+    overflow-y: auto;
+
+    background: #fff;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+
+    z-index: 10;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    &:not(:last-child) {
+      border-bottom: 1px solid #eee;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    padding: 8px 10px;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+
+    &:hover {
+      background-color: #f2f6ff;
+    }
+  }
+}
+.top-cities {
+  margin-top: 2em;
+  text-align: center;
+
+  &__list {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    padding: 0;
+    justify-content: center;
+    gap: 6px;
+  }
+  &__list button {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+    background: #e5e7eb;
+    cursor: pointer;
+  }
+  &__list button:hover {
+    background: #d1d5db;
+  }
+}
+.current-weather {
+  margin-bottom: 16px;
+  text-align: center;
+}
+.weather-forecast {
+  margin-top: 2em;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  &__name {
+    margin-bottom: 8px;
+  }
+
+  &__list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 auto;
+  }
+  @media (max-width: 768px) {
+    &__list {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &__date-forecast {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background-color: #f0f0f0;
+    margin-bottom: 8px;
+    text-align: center;
+    width: 150px;
+  }
+}
+.city-select-comp {
+  margin-bottom: 16px;
+  text-align: center;
+}
+.city-select-comp p {
+  font-weight: bold;
+  font-size: 30px;
+  margin-top: 2em;
+}
+.last-selected-city {
+  margin-top: 1em;
+  font-size: 13px;
+  color: #555;
+}
+h1 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 24px;
+  margin: 16px 0;
+}
+
+h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
